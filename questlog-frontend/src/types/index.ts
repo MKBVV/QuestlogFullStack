@@ -1,6 +1,13 @@
 // USER
 export type UserRole = "admin" | "dm" | "player";
 
+import { RACES, CLASSES, GENDERS } from "../../../questlog/src/utils/constants";
+
+// Create types from the constants
+export type Race = (typeof RACES)[number];
+export type Class = (typeof CLASSES)[number];
+export type Gender = (typeof GENDERS)[number];
+
 export interface User {
   id: string;
   username: string;
@@ -23,8 +30,8 @@ export interface Quest {
 export interface Character {
   id: string;
   name: string;
-  class: string; // or stricter if you import constants
-  race: string; // same here
+  class: Class;
+  race: Race;
   level: number;
   player: string; // user ID
   campaign: string; // campaign ID
