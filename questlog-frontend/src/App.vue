@@ -37,6 +37,12 @@ import { RouterView } from "vue-router";
               Quests
             </router-link>
             <router-link
+              to="/dice"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+            >
+              Dice
+            </router-link>
+            <router-link
               to="/user"
               class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
             >
