@@ -43,6 +43,12 @@ import { RouterView } from "vue-router";
               Dice
             </router-link>
             <router-link
+              to="/names"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+            >
+              Names
+            </router-link>
+            <router-link
               to="/user"
               class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
             >

@@ -12,6 +12,7 @@ import Quests from "@/views/Quests.vue";
 import Quest from "@/views/Quest.vue";
 import QuestCreateEdit from "@/views/QuestCreateEdit.vue";
 import DiceRoller from "@/views/DiceRoller.vue";
+import NameGenerator from "@/views/NameGenerator.vue";
 import User from "@/views/User.vue";
 import { checkAuth, hasCheckedAuth, isLoggedIn } from "@/stores/auth";
 
@@ -47,6 +48,7 @@ const routes = [
     props: true,
   },
   { path: "/dice", component: DiceRoller, meta: { requiresAuth: true } },
+  { path: "/names", component: NameGenerator, meta: { requiresAuth: true } },
   { path: "/user", component: User, meta: { requiresAuth: true } },
 ];
 
