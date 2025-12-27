@@ -44,10 +44,35 @@ const deleteCampaign = async (id: string): Promise<void> => {
   await axios.delete(`${BASE_URL}/${id}`);
 };
 
+const addQuestToCampaign = async (campaignId: string, questId: string): Promise<Campaign> => {
+  const response = await axios.post(`${BASE_URL}/${campaignId}/quests`, {
+    questId,
+  });
+  return response.data.campaign;
+};
+
+const updateQuestStatusInCampaign = async (
+  campaignId: string,
+  questId: string,
+  status: "active" | "completed"
+): Promise<Campaign> => {
+  const response = await axios.put(`${BASE_URL}/${campaignId}/quests/${questId}`, {
+    status,
+  });
+  return response.data.campaign;
+};
+
+const removeQuestFromCampaign = async (campaignId: string, questId: string): Promise<void> => {
+  await axios.delete(`${BASE_URL}/${campaignId}/quests/${questId}`);
+};
+
 export default {
   getAllCampaigns,
   getCampaign,
   createCampaign,
   updateCampaign,
   deleteCampaign,
+  addQuestToCampaign,
+  updateQuestStatusInCampaign,
+  removeQuestFromCampaign,
 };

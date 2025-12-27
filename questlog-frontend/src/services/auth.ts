@@ -31,12 +31,14 @@ const login = async (username: string, password: string): Promise<LoginResponse>
 const register = async (
   username: string,
   email: string,
-  password: string
+  password: string,
+  role: "player" | "dm" = "player"
 ): Promise<RegisterResponse> => {
   const response = await axios.post(`${BASE_URL}/register`, {
     username,
     email,
     password,
+    role,
   });
   return response.data;
 };

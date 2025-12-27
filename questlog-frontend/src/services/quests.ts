@@ -13,17 +13,10 @@ const getQuest = async (id: string): Promise<Quest> => {
   return response.data;
 };
 
-const createQuest = async (
-  title: string,
-  description?: string,
-  status?: string,
-  campaign?: string
-): Promise<Quest> => {
+const createQuest = async (title: string, description?: string): Promise<Quest> => {
   const response = await axios.post(`${BASE_URL}`, {
     title,
     description,
-    status,
-    campaign,
   });
   return response.data.quest;
 };

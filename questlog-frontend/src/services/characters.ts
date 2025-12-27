@@ -17,6 +17,7 @@ const createCharacter = async (
   name: string,
   classType: string,
   race: string,
+  gender: string,
   level: number,
   campaign: string
 ): Promise<Character> => {
@@ -24,6 +25,7 @@ const createCharacter = async (
     name,
     class: classType,
     race,
+    gender,
     level,
     campaign,
   });
@@ -35,13 +37,15 @@ const updateCharacter = async (
   name?: string,
   classType?: string,
   race?: string,
-  level?: number
+  level?: number,
+  gender?: string
 ): Promise<Character> => {
   const response = await axios.put(`${BASE_URL}/${id}`, {
     name,
     class: classType,
     race,
     level,
+    gender,
   });
   return response.data.character;
 };

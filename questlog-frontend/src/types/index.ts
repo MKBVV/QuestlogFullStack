@@ -1,7 +1,35 @@
 // USER
 export type UserRole = "admin" | "dm" | "player";
 
-import { RACES, CLASSES, GENDERS } from "../../../questlog/src/utils/constants";
+// Local copies of DnD constants for typing
+export const RACES = [
+  "Human",
+  "Elf",
+  "Dwarf",
+  "Halfling",
+  "Dragonborn",
+  "Gnome",
+  "Half-Elf",
+  "Half-Orc",
+  "Tiefling",
+] as const;
+
+export const CLASSES = [
+  "Barbarian",
+  "Bard",
+  "Cleric",
+  "Druid",
+  "Fighter",
+  "Monk",
+  "Paladin",
+  "Ranger",
+  "Rogue",
+  "Sorcerer",
+  "Warlock",
+  "Wizard",
+] as const;
+
+export const GENDERS = ["male", "female", "neutral"] as const;
 
 // Create types from the constants
 export type Race = (typeof RACES)[number];
@@ -23,7 +51,8 @@ export interface Quest {
   title: string;
   description?: string;
   status: QuestStatus;
-  campaign: string; // campaign ID
+  campaign?: string; // campaign ID
+  createdBy: User | string; // user object or ID
 }
 
 // CHARACTER
