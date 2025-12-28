@@ -18,7 +18,8 @@ interface ProfileResponse {
   role: string;
 }
 
-const BASE_URL = "/api/auth";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = `${API_BASE}/api/auth`;
 
 const login = async (username: string, password: string): Promise<LoginResponse> => {
   const response = await axios.post(`${BASE_URL}/login`, {

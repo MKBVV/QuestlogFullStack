@@ -1,7 +1,8 @@
 import axios from "axios";
 import type { Quest } from "@/types";
 
-const BASE_URL = "/api/quests";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = `${API_BASE}/api/quests`;
 
 const getAllQuests = async (): Promise<Quest[]> => {
   const response = await axios.get(`${BASE_URL}`);

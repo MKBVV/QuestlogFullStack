@@ -38,7 +38,8 @@ const rollDice = async () => {
 
   try {
     rolling.value = true;
-    const response = await axios.get(`/api/roll/d${selectedDie.value}`, {
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+    const response = await axios.get(`${API_BASE}/api/roll/d${selectedDie.value}`, {
       params: {
         diceAmount: diceAmount.value,
       },

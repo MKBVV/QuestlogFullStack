@@ -8,7 +8,8 @@ interface UserProfile {
   role: string;
 }
 
-const BASE_URL = "/api/users";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = `${API_BASE}/api/users`;
 
 const getProfile = async (): Promise<UserProfile> => {
   const response = await axios.get(`${BASE_URL}/me`);

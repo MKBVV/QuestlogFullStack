@@ -38,12 +38,14 @@ const showDetails = ref(false);
 const currentPage = ref(1);
 const itemsPerPage = 30;
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+
 const tabs = [
-  { id: "spells", label: "Spells", endpoint: "/api/dnd/spells" },
-  { id: "monsters", label: "Monsters", endpoint: "/api/dnd/monsters" },
-  { id: "classes", label: "Classes", endpoint: "/api/dnd/classes" },
-  { id: "rules", label: "Rules", endpoint: "/api/dnd/rules" },
-  { id: "equipment", label: "Equipment", endpoint: "/api/dnd/equipment" },
+  { id: "spells", label: "Spells", endpoint: `${API_BASE}/api/dnd/spells` },
+  { id: "monsters", label: "Monsters", endpoint: `${API_BASE}/api/dnd/monsters` },
+  { id: "classes", label: "Classes", endpoint: `${API_BASE}/api/dnd/classes` },
+  { id: "rules", label: "Rules", endpoint: `${API_BASE}/api/dnd/rules` },
+  { id: "equipment", label: "Equipment", endpoint: `${API_BASE}/api/dnd/equipment` },
 ];
 
 // Load data for a tab

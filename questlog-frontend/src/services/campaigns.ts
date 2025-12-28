@@ -1,7 +1,8 @@
 import axios from "axios";
 import type { Campaign } from "@/types";
 
-const BASE_URL = "/api/campaigns";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = `${API_BASE}/api/campaigns`;
 
 const getAllCampaigns = async (): Promise<Campaign[]> => {
   const response = await axios.get(`${BASE_URL}`);

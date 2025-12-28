@@ -31,7 +31,8 @@ const isValidCount = computed(() => {
 
 onMounted(async () => {
   try {
-    const response = await axios.get("/api/names/races");
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+    const response = await axios.get(`${API_BASE}/api/names/races`);
     races.value = response.data.races;
     if (races.value.length > 0) {
       selectedRace.value = races.value[0];
@@ -59,9 +60,10 @@ const generateNames = async () => {
   try {
     loading.value = true;
     let response;
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
 
     if (generationMode.value === "single") {
-      response = await axios.get("/api/names/generate", {
+      response = await axios.get(`${API_BASE}/api/names/generate`, {
         params: {
           race: selectedRace.value,
           gender: selectedGender.value,
@@ -76,7 +78,7 @@ const generateNames = async () => {
       ];
       toast.success(`Generated name for ${selectedRace.value}`);
     } else {
-      response = await axios.get("/api/names/generate/multiple", {
+      response = await axios.get(`${API_BASE}/api/names/generate/multiple`, {
         params: {
           race: selectedRace.value,
           gender: selectedGender.value,

@@ -1,7 +1,8 @@
 import axios from "axios";
 import type { Character } from "@/types";
 
-const BASE_URL = "/api/characters";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const BASE_URL = `${API_BASE}/api/characters`;
 
 const getAllCharacters = async (): Promise<Character[]> => {
   const response = await axios.get(`${BASE_URL}`);
