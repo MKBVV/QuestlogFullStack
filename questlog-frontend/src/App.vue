@@ -19,19 +19,19 @@ const handleLogout = async () => {
 <template>
   <div class="flex flex-col min-h-screen bg-gray-900 text-white">
     <!-- Header -->
-    <header class="border-b border-gray-700 bg-gray-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <!-- Logo -->
+    <header class="border-b border-gray-700 bg-gray-950 sticky top-0 z-50">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-4">
+          <!-- Logo (Left) -->
           <router-link
             to="/"
-            class="text-2xl font-bold text-blue-400 hover:text-blue-300 transition"
+            class="text-2xl font-bold text-blue-400 hover:text-blue-300 transition flex-shrink-0"
           >
             Questlog
           </router-link>
 
-          <!-- Navigation -->
-          <nav class="flex gap-4">
+          <!-- Center Navigation -->
+          <nav class="flex gap-4 flex-1 justify-center">
             <router-link
               to="/campaigns"
               class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
@@ -68,6 +68,10 @@ const handleLogout = async () => {
             >
               D&D
             </router-link>
+          </nav>
+
+          <!-- Right Navigation (Auth) -->
+          <div class="flex gap-2 flex-shrink-0">
             <template v-if="isLoggedIn">
               <router-link
                 to="/user"
@@ -94,7 +98,7 @@ const handleLogout = async () => {
                 >Register</router-link
               >
             </template>
-          </nav>
+          </div>
         </div>
       </div>
     </header>

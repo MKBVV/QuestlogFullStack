@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { Github, Mail } from "lucide-vue-next";
 </script>
 
 <template>
   <footer class="bg-slate-950 border-t border-slate-800 py-12 text-gray-400 mt-12">
     <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
         <!-- Brand -->
         <div>
           <h3 class="font-bold text-white mb-4">Questlog</h3>
@@ -60,29 +59,6 @@ import { Github, Mail } from "lucide-vue-next";
               >
             </li>
           </ul>
-        </div>
-
-        <!-- Social -->
-        <div>
-          <h4 class="font-semibold text-white mb-4">Connect</h4>
-          <div class="flex gap-4">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-400 transition-colors"
-              title="GitHub"
-            >
-              <Github class="w-5 h-5" />
-            </a>
-            <a
-              href="mailto:contact@questlog.com"
-              class="hover:text-blue-400 transition-colors"
-              title="Email"
-            >
-              <Mail class="w-5 h-5" />
-            </a>
-          </div>
         </div>
       </div>
 
