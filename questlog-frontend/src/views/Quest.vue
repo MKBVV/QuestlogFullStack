@@ -112,10 +112,6 @@ async function deleteQuest() {
         </CardHeader>
         <CardContent class="space-y-4">
           <div>
-            <h3 class="text-sm font-medium text-muted-foreground">Created By</h3>
-            <p>{{ creatorLabel(quest.createdBy) }}</p>
-          </div>
-          <div>
             <h3 class="text-sm font-medium text-muted-foreground">Description</h3>
             <p>{{ quest.description || "No description provided." }}</p>
           </div>

@@ -20,7 +20,7 @@ export const checkAuth = async (): Promise<void> => {
       role: response.role as "admin" | "dm" | "player",
     };
   } catch (error) {
-    if (error instanceof axios.AxiosError && error.response && error.response.status === 401) {
+    if (axios.isAxiosError(error) && error.response && error.response.status === 401) {
       // Unauthorized, user is not logged in
       isLoggedIn.value = false;
       user.value = null;

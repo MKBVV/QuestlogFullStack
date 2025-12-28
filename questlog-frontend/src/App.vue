@@ -1,5 +1,18 @@
 <script setup lang="ts">
 import { RouterView } from "vue-router";
+import { isLoggedIn, user, logout } from "@/stores/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
+const handleLogout = async () => {
+  try {
+    await logout();
+    router.push("/login");
+  } catch (err) {
+    // noop: toast lives in auth views; keep header lightweight
+  }
+};
 </script>
 
 <template>
@@ -20,58 +33,66 @@ import { RouterView } from "vue-router";
           <nav class="flex gap-4">
             <router-link
               to="/campaigns"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               Campaigns
             </router-link>
             <router-link
               to="/characters"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               Characters
             </router-link>
             <router-link
               to="/quests"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               Quests
             </router-link>
             <router-link
               to="/dice"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               Dice
             </router-link>
             <router-link
               to="/names"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               Names
             </router-link>
             <router-link
               to="/dnd"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
+              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
             >
               D&D
             </router-link>
-            <router-link
-              to="/user"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
-            >
-              User
-            </router-link>
-            <router-link
-              to="/login"
-              class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition"
-            >
-              Login
-            </router-link>
-            <router-link
-              to="/register"
-              class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 hover:bg-blue-700 transition"
-            >
-              Register
-            </router-link>
+            <template v-if="isLoggedIn">
+              <router-link
+                to="/user"
+                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
+                >User</router-link
+              >
+              <button
+                @click="handleLogout"
+                class="px-3 py-2 rounded-md text-sm font-medium bg-gray-800 hover:bg-gray-700 transition-colors"
+                aria-label="Logout"
+              >
+                Logout
+              </button>
+            </template>
+            <template v-else>
+              <router-link
+                to="/login"
+                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
+                >Login</router-link
+              >
+              <router-link
+                to="/register"
+                class="px-3 py-2 rounded-md text-sm font-medium bg-blue-600 hover:bg-blue-700 transition-colors"
+                >Register</router-link
+              >
+            </template>
           </nav>
         </div>
       </div>

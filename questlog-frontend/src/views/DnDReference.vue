@@ -5,6 +5,14 @@ import { useToast } from "vue-toastification";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/card";
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
+import type {
+  SpellSummary,
+  MonsterSummary,
+  ClassSummary,
+  RuleSectionSummary,
+  EquipmentSummary,
+  SearchResults,
+} from "@/types/dnd";
 
 const toast = useToast();
 
@@ -14,13 +22,13 @@ const activeTab = ref<TabType>("spells");
 const searchQuery = ref("");
 const loading = ref(false);
 
-// Data storage
-const spells = ref<any[]>([]);
-const monsters = ref<any[]>([]);
-const classes = ref<any[]>([]);
-const rules = ref<any[]>([]);
-const equipment = ref<any[]>([]);
-const searchResults = ref<any>(null);
+// Data storage (typed)
+const spells = ref<SpellSummary[]>([]);
+const monsters = ref<MonsterSummary[]>([]);
+const classes = ref<ClassSummary[]>([]);
+const rules = ref<RuleSectionSummary[]>([]);
+const equipment = ref<EquipmentSummary[]>([]);
+const searchResults = ref<SearchResults | null>(null);
 
 // Selected item details
 const selectedItem = ref<any>(null);
@@ -88,7 +96,7 @@ const performSearch = async () => {
   activeTab.value = "search";
 
   try {
-    const response = await axios.get("/api/dnd/search", {
+    const response = await axios.get<SearchResults>("/api/dnd/search", {
       params: { name: searchQuery.value },
     });
     searchResults.value = response.data;
@@ -187,7 +195,7 @@ const goToPage = (page: number) => {
             v-model="searchQuery"
             placeholder="Search spells, monsters, equipment..."
             @keyup.enter="performSearch"
-            class="flex-1"
+            class="flex-1 transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <Button @click="performSearch" :disabled="loading">
             {{ loading && activeTab === "search" ? "Searching..." : "Search" }}
