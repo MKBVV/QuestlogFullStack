@@ -17,7 +17,7 @@ const handleLogout = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-900 text-white">
+  <div class="flex flex-col min-h-screen bg-gray-900 text-white">
     <!-- Header -->
     <header class="border-b border-gray-700 bg-gray-950">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -100,7 +100,7 @@ const handleLogout = async () => {
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 w-full">
       <RouterView />
     </main>
 
