@@ -10,6 +10,12 @@ the application uses a carefully selected d&d inspired color palette with a dark
 
 components follow a modular design pattern: cards provide containers with d&d themed borders buttons have primary and secondary variants with animations form fields include labels and error messages and a spinner shows loading states.
 
+### wireframe
+
+the following wireframe illustrates the application layout and structure:
+
+![Questlog Wireframe](QuestLogWireframe.png)
+
 ## architecture
 
 the frontend uses a layered architecture separating concerns across views components stores services and types:
