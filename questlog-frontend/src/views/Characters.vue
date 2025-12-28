@@ -5,7 +5,7 @@ import charactersService from "@/services/characters";
 import type { Character } from "@/types";
 import axios from "axios";
 import { useToast } from "vue-toastification";
-import { SkeletonCard } from "@/components/skeleton";
+import { D20Spinner, SkeletonCard } from "@/components/spinner";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/empty";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/card";
 import { Button } from "@/components/button";
@@ -47,8 +47,11 @@ function campaignLabel(campaign: any): string {
       <h1 class="text-3xl font-bold">Characters</h1>
       <Button @click="router.push('/characters/new')">+ New Character</Button>
     </div>
-    <div v-if="isLoading" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <SkeletonCard />
+    <div v-if="isLoading">
+      <D20Spinner />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">
+        <SkeletonCard />
+      </div>
     </div>
 
     <div v-else-if="characters.length === 0">
