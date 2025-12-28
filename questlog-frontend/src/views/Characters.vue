@@ -61,7 +61,7 @@ function campaignLabel(campaign: any): string {
     </div>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Card v-for="ch in characters" :key="ch.id">
+      <Card v-for="ch in characters" :key="ch.id" class="fade-in-up">
         <CardHeader>
           <CardTitle>
             <RouterLink :to="`/characters/${ch.id}`" class="hover:underline">{{

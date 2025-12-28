@@ -64,7 +64,7 @@ function questCount(campaign: Campaign): number {
     </div>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Card v-for="c in campaigns" :key="c.id">
+      <Card v-for="c in campaigns" :key="c.id" class="fade-in-up">
         <CardHeader>
           <CardTitle>
             <RouterLink :to="`/campaigns/${c.id}`" class="hover:underline">{{

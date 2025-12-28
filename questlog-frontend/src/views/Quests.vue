@@ -91,7 +91,7 @@ function creatorLabel(creator: any): string {
       </div>
 
       <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="q in visibleQuests" :key="q.id">
+        <Card v-for="q in visibleQuests" :key="q.id" class="fade-in-up">
           <CardHeader>
             <CardTitle class="flex items-center justify-between">
               <RouterLink :to="`/quests/${q.id}`" class="hover:underline">{{ q.title }}</RouterLink>

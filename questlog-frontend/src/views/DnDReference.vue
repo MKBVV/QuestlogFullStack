@@ -199,7 +199,7 @@ const goToPage = (page: number) => {
             v-model="searchQuery"
             placeholder="Search spells, monsters, equipment..."
             @keyup.enter="performSearch"
-            class="flex-1 transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="flex-1 search-animated focus:outline-none"
           />
           <Button @click="performSearch" :disabled="loading">
             {{ loading && activeTab === "search" ? "Searching..." : "Search" }}
