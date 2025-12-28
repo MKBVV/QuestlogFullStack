@@ -65,21 +65,20 @@ function questCount(campaign: Campaign): number {
     </div>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="c in campaigns" :key="c.id">
-          <CardHeader>
-            <CardTitle>
-              <RouterLink :to="`/campaigns/${c.id}`" class="hover:underline">{{
-                c.title
-              }}</RouterLink>
-            </CardTitle>
-          </CardHeader>
-          <CardContent class="text-sm text-muted-foreground space-y-2">
-            <p v-if="c.description" class="line-clamp-3">{{ c.description }}</p>
-            <p>DM: {{ userLabel((c as any).dm) }}</p>
-            <p>Players: {{ ((c as any).players || []).length }} · Quests: {{ questCount(c) }}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <Card v-for="c in campaigns" :key="c.id">
+        <CardHeader>
+          <CardTitle>
+            <RouterLink :to="`/campaigns/${c.id}`" class="hover:underline">{{
+              c.title
+            }}</RouterLink>
+          </CardTitle>
+        </CardHeader>
+        <CardContent class="text-sm text-muted-foreground space-y-2">
+          <p v-if="c.description" class="line-clamp-3">{{ c.description }}</p>
+          <p>DM: {{ userLabel((c as any).dm) }}</p>
+          <p>Players: {{ ((c as any).players || []).length }} · Quests: {{ questCount(c) }}</p>
+        </CardContent>
+      </Card>
     </div>
   </div>
 </template>
