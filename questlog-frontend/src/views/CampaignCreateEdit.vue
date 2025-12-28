@@ -34,7 +34,7 @@ onMounted(async () => {
   try {
     isLoading.value = true;
     // If editing, load campaign data
-    if (isEditMode.value) {
+    if (isEditMode.value && campaignId.value) {
       const campaign = await campaignsService.getCampaign(campaignId.value);
       setFieldValue("title", campaign.title);
       setFieldValue("description", campaign.description || "");
@@ -57,7 +57,7 @@ onMounted(async () => {
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;
-    if (isEditMode.value) {
+    if (isEditMode.value && campaignId.value) {
       await campaignsService.updateCampaign(
         campaignId.value,
         formValues.title,

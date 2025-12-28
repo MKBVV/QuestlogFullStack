@@ -399,11 +399,11 @@ const goToPage = (page: number) => {
             </div>
           </CardHeader>
           <CardContent class="space-y-3">
-            <div v-for="(value, key) in selectedItem" :key="key">
-              <template v-if="key !== 'index' && key !== 'url' && value">
+            <div v-for="(value, key) in selectedItem" :key="String(key)">
+              <template v-if="String(key) !== 'index' && String(key) !== 'url' && value">
                 <div class="border-b border-amber-700 pb-2">
                   <h4 class="font-serif uppercase text-amber-400 text-sm tracking-wide">
-                    {{ key.replace(/_/g, " ") }}
+                    {{ String(key).replace(/_/g, " ") }}
                   </h4>
                   <div v-if="Array.isArray(value)" class="mt-2">
                     <div v-if="value.length === 0" class="text-amber-100 text-sm">None</div>

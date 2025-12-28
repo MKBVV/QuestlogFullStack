@@ -30,9 +30,9 @@ const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<CharacterI
   validationSchema: toTypedSchema(characterSchema),
   initialValues: {
     name: "",
-    class: "",
-    race: "",
-    gender: "",
+    class: undefined,
+    race: undefined,
+    gender: undefined,
     level: 1,
     campaign: "",
   },
@@ -45,7 +45,7 @@ onMounted(async () => {
     campaigns.value = await campaignsService.getAllCampaigns();
 
     // If editing, load character data
-    if (isEditMode.value) {
+    if (isEditMode.value && characterId.value) {
       const character = await charactersService.getCharacter(characterId.value);
       // Use setFieldValue to properly update form values
       setFieldValue("name", character.name);
@@ -72,7 +72,7 @@ onMounted(async () => {
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;
-    if (isEditMode.value) {
+    if (isEditMode.value && characterId.value) {
       await charactersService.updateCharacter(
         characterId.value,
         formValues.name,

@@ -41,7 +41,7 @@ onMounted(async () => {
     campaigns.value = await campaignsService.getAllCampaigns();
 
     // If editing, load quest data
-    if (isEditMode.value) {
+    if (isEditMode.value && questId.value) {
       const quest = await questsService.getQuest(questId.value);
       setFieldValue("title", quest.title);
       setFieldValue("description", quest.description || "");
@@ -62,7 +62,7 @@ onMounted(async () => {
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;
-    if (isEditMode.value) {
+    if (isEditMode.value && questId.value) {
       await questsService.updateQuest(
         questId.value,
         formValues.title,

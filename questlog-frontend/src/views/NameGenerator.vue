@@ -34,7 +34,7 @@ onMounted(async () => {
     const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
     const response = await axios.get(`${API_BASE}/api/names/races`);
     races.value = response.data.races;
-    if (races.value.length > 0) {
+    if (races.value.length > 0 && races.value[0]) {
       selectedRace.value = races.value[0];
     }
   } catch (error) {

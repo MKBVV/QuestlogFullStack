@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from "vue-router";
-import { isLoggedIn, user, logout } from "@/stores/auth";
+import { isLoggedIn, logout } from "@/stores/auth";
 import { useRouter } from "vue-router";
 import Footer from "@/components/footer/Footer.vue";
 
@@ -10,7 +10,7 @@ const handleLogout = async () => {
   try {
     await logout();
     router.push("/login");
-  } catch (err) {
+  } catch {
     // noop: toast lives in auth views; keep header lightweight
   }
 };
