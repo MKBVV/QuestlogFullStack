@@ -5,7 +5,8 @@ import campaignsService from "@/services/campaigns";
 import type { Campaign } from "@/types";
 import axios from "axios";
 import { useToast } from "vue-toastification";
-import { Spinner } from "@/components/spinner";
+import { D20Spinner } from "@/components/spinner";
+import { SkeletonCard } from "@/components/skeleton";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/empty";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/card";
 import { Button } from "@/components/button";
@@ -49,22 +50,21 @@ function questCount(campaign: Campaign): number {
     </div>
 
     <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <Spinner class="size-8" />
+      <D20Spinner />
     </div>
 
-    <div v-else>
-      <div v-if="campaigns.length === 0">
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>No campaigns yet</EmptyTitle>
-            <EmptyDescription>
-              There are no campaigns to display. Create one as a DM.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      </div>
+    <div v-else-if="campaigns.length === 0">
+      <Empty>
+        <EmptyHeader>
+          <EmptyTitle>No campaigns yet</EmptyTitle>
+          <EmptyDescription>
+            There are no campaigns to display. Create one as a DM.
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </div>
 
-      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card v-for="c in campaigns" :key="c.id">
           <CardHeader>
             <CardTitle>

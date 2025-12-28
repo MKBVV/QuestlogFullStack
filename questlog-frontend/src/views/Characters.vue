@@ -5,7 +5,7 @@ import charactersService from "@/services/characters";
 import type { Character } from "@/types";
 import axios from "axios";
 import { useToast } from "vue-toastification";
-import { Spinner } from "@/components/spinner";
+import { D20Spinner } from "@/components/spinner";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/empty";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/card";
 import { Button } from "@/components/button";
@@ -49,15 +49,14 @@ function campaignLabel(campaign: any): string {
     </div>
 
     <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <Spinner class="size-8" />
+      <D20Spinner />
     </div>
 
-    <div v-else>
-      <div v-if="characters.length === 0">
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>No characters yet</EmptyTitle>
-            <EmptyDescription> You have no characters to display. </EmptyDescription>
+    <div v-else-if="characters.length === 0">
+      <Empty>
+        <EmptyHeader>
+          <EmptyTitle>No characters yet</EmptyTitle>
+          <EmptyDescription> You have no characters to display. </EmptyDescription>
           </EmptyHeader>
         </Empty>
       </div>

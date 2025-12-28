@@ -5,7 +5,7 @@ import questsService from "@/services/quests";
 import type { Quest } from "@/types";
 import axios from "axios";
 import { useToast } from "vue-toastification";
-import { Spinner } from "@/components/spinner";
+import { D20Spinner } from "@/components/spinner";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/empty";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/card";
 import { RouterLink } from "vue-router";
@@ -75,7 +75,7 @@ function creatorLabel(creator: any): string {
     </div>
 
     <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <Spinner class="size-8" />
+      <D20Spinner />
     </div>
 
     <div v-else>
