@@ -47,7 +47,6 @@ function campaignLabel(campaign: any): string {
       <h1 class="text-3xl font-bold">Characters</h1>
       <Button @click="router.push('/characters/new')">+ New Character</Button>
     </div>
-
     <div v-if="isLoading" class="flex items-center justify-center py-20">
       <D20Spinner />
     </div>
@@ -57,28 +56,27 @@ function campaignLabel(campaign: any): string {
         <EmptyHeader>
           <EmptyTitle>No characters yet</EmptyTitle>
           <EmptyDescription> You have no characters to display. </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      </div>
+        </EmptyHeader>
+      </Empty>
+    </div>
 
-      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="ch in characters" :key="ch.id">
-          <CardHeader>
-            <CardTitle>
-              <RouterLink :to="`/characters/${ch.id}`" class="hover:underline">{{
-                ch.name
-              }}</RouterLink>
-            </CardTitle>
-          </CardHeader>
-          <CardContent class="text-sm text-muted-foreground space-y-1">
-            <p>{{ ch.race }} {{ ch.class }} — Lv {{ ch.level }}</p>
-            <p>Campaign: {{ campaignLabel((ch as any).campaign) }}</p>
-            <p v-if="(ch as any).campaign?.dm">
-              DM: {{ (ch as any).campaign.dm.username || (ch as any).campaign.dm.email }}
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+    <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Card v-for="ch in characters" :key="ch.id">
+        <CardHeader>
+          <CardTitle>
+            <RouterLink :to="`/characters/${ch.id}`" class="hover:underline">{{
+              ch.name
+            }}</RouterLink>
+          </CardTitle>
+        </CardHeader>
+        <CardContent class="text-sm text-muted-foreground space-y-1">
+          <p>{{ ch.race }} {{ ch.class }} — Lv {{ ch.level }}</p>
+          <p>Campaign: {{ campaignLabel((ch as any).campaign) }}</p>
+          <p v-if="(ch as any).campaign?.dm">
+            DM: {{ (ch as any).campaign.dm.username || (ch as any).campaign.dm.email }}
+          </p>
+        </CardContent>
+      </Card>
     </div>
   </div>
 </template>
