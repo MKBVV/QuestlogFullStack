@@ -5,7 +5,7 @@ import campaignsService from "@/services/campaigns";
 import type { Campaign } from "@/types";
 import axios from "axios";
 import { useToast } from "vue-toastification";
-import { D20Spinner, SkeletonCard } from "@/components/spinner";
+import { LoadingSpinner } from "@/components/spinner";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/empty";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/card";
 import { Button } from "@/components/button";
@@ -48,11 +48,8 @@ function questCount(campaign: Campaign): number {
       <Button @click="router.push('/campaigns/new')">+ New Campaign</Button>
     </div>
 
-    <div v-if="isLoading">
-      <D20Spinner />
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">
-        <SkeletonCard />
-      </div>
+    <div v-if="isLoading" class="flex items-center justify-center py-20">
+      <LoadingSpinner />
     </div>
 
     <div v-else-if="campaigns.length === 0">
