@@ -17,54 +17,56 @@ const handleLogout = async () => {
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen bg-gray-900 text-white">
+  <div class="flex flex-col min-h-screen bg-black text-cream">
     <!-- Header -->
-    <header class="border-b border-gray-700 bg-gray-950 sticky top-0 z-50">
+    <header
+      class="border-b-4 border-amber-700 bg-gradient-to-r from-amber-900 via-red-900 to-amber-900 sticky top-0 z-50"
+    >
       <div class="px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-4">
           <!-- Logo (Left) -->
           <router-link
             to="/"
-            class="text-2xl font-bold text-blue-400 hover:text-blue-300 transition flex-shrink-0"
+            class="text-3xl font-bold text-amber-400 hover:text-amber-300 transition flex-shrink-0 font-serif tracking-widest"
           >
-            Questlog
+            ⚔ QUESTLOG
           </router-link>
 
           <!-- Center Navigation -->
-          <nav class="flex gap-4 flex-1 justify-center">
+          <nav class="flex gap-6 flex-1 justify-center">
             <router-link
               to="/campaigns"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               Campaigns
             </router-link>
             <router-link
               to="/characters"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               Characters
             </router-link>
             <router-link
               to="/quests"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               Quests
             </router-link>
             <router-link
               to="/dice"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               Dice
             </router-link>
             <router-link
               to="/names"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               Names
             </router-link>
             <router-link
               to="/dnd"
-              class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+              class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
             >
               D&D
             </router-link>
@@ -75,12 +77,12 @@ const handleLogout = async () => {
             <template v-if="isLoggedIn">
               <router-link
                 to="/user"
-                class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
-                >User</router-link
+                class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
+                >Profile</router-link
               >
               <button
                 @click="handleLogout"
-                class="btn-animated px-3 py-2 rounded-md text-sm font-medium bg-gray-800 hover:bg-gray-700 transition-colors"
+                class="btn-animated px-4 py-2 rounded-sm text-sm font-medium bg-red-900 hover:bg-amber-500 text-amber-400 hover:text-red-900 transition-colors border border-amber-500"
                 aria-label="Logout"
               >
                 Logout
@@ -89,12 +91,12 @@ const handleLogout = async () => {
             <template v-else>
               <router-link
                 to="/login"
-                class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors"
+                class="nav-link px-3 py-2 rounded-sm text-sm font-medium hover:text-amber-300 transition-colors"
                 >Login</router-link
               >
               <router-link
                 to="/register"
-                class="btn-animated px-3 py-2 rounded-md text-sm font-medium bg-blue-600 hover:bg-blue-700 transition-colors"
+                class="btn-animated px-4 py-2 rounded-sm text-sm font-medium bg-gradient-to-r from-red-800 to-red-900 hover:from-amber-500 hover:to-amber-600 text-amber-400 hover:text-red-900 border border-amber-500 transition-all"
                 >Register</router-link
               >
             </template>

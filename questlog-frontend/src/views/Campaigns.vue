@@ -42,42 +42,55 @@ function questCount(campaign: Campaign): number {
 </script>
 
 <template>
-  <div class="container mx-auto p-6">
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-3xl font-bold">Campaigns</h1>
-      <Button @click="router.push('/campaigns/new')">+ New Campaign</Button>
-    </div>
+  <div class="min-h-screen bg-gradient-to-b from-black via-red-950 to-black">
+    <div class="container mx-auto p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-4xl font-bold text-amber-400 font-serif tracking-widest">⚔ CAMPAIGNS</h1>
+        <Button @click="router.push('/campaigns/new')" class="btn-animated btn-primary">
+          + NEW CAMPAIGN
+        </Button>
+      </div>
 
-    <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <LoadingSpinner />
-    </div>
+      <div v-if="isLoading" class="flex items-center justify-center py-20">
+        <LoadingSpinner />
+      </div>
 
-    <div v-else-if="campaigns.length === 0">
-      <Empty>
-        <EmptyHeader>
-          <EmptyTitle>No campaigns yet</EmptyTitle>
-          <EmptyDescription>
-            There are no campaigns to display. Create one as a DM.
-          </EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    </div>
+      <div v-else-if="campaigns.length === 0">
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle class="text-amber-400 font-serif">No Campaigns Yet</EmptyTitle>
+            <EmptyDescription class="text-amber-100">
+              There are no campaigns to display. Create one as a Dungeon Master.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      </div>
 
-    <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Card v-for="c in campaigns" :key="c.id" class="fade-in-up">
-        <CardHeader>
-          <CardTitle>
-            <RouterLink :to="`/campaigns/${c.id}`" class="hover:underline">{{
-              c.title
-            }}</RouterLink>
-          </CardTitle>
-        </CardHeader>
-        <CardContent class="text-sm text-muted-foreground space-y-2">
-          <p v-if="c.description" class="line-clamp-3">{{ c.description }}</p>
-          <p>DM: {{ userLabel((c as any).dm) }}</p>
-          <p>Players: {{ ((c as any).players || []).length }} · Quests: {{ questCount(c) }}</p>
-        </CardContent>
-      </Card>
+      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Card
+          v-for="c in campaigns"
+          :key="c.id"
+          class="dnd-card fade-in-up hover:shadow-xl transition-all"
+        >
+          <CardHeader>
+            <CardTitle class="text-amber-400 font-serif">
+              <RouterLink :to="`/campaigns/${c.id}`" class="hover:text-amber-300 transition-colors">
+                {{ c.title }}
+              </RouterLink>
+            </CardTitle>
+          </CardHeader>
+          <CardContent class="text-sm text-amber-100 space-y-2">
+            <p v-if="c.description" class="line-clamp-3">{{ c.description }}</p>
+            <p class="text-amber-200">
+              DM: <span class="text-amber-400">{{ userLabel((c as any).dm) }}</span>
+            </p>
+            <p class="text-amber-200">
+              Players: <span class="text-amber-400">{{ ((c as any).players || []).length }}</span> ·
+              Quests: <span class="text-amber-400">{{ questCount(c) }}</span>
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   </div>
 </template>

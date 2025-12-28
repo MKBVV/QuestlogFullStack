@@ -25,13 +25,17 @@ const onSubmit: SubmissionHandler<RegisterInput> = async (values) => {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center">
-    <Card class="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Register</CardTitle>
-        <CardDescription>Create a new account to get started</CardDescription>
+  <div
+    class="flex min-h-screen items-center justify-center bg-gradient-to-b from-black via-red-950 to-black py-12"
+  >
+    <Card class="dnd-card w-full max-w-md border-2 border-amber-700">
+      <CardHeader class="border-b-2 border-amber-700 pb-4">
+        <CardTitle class="text-3xl text-amber-400 font-serif tracking-widest">⚔ REGISTER</CardTitle>
+        <CardDescription class="text-amber-100"
+          >Create a new account to begin your adventure</CardDescription
+        >
       </CardHeader>
-      <CardContent>
+      <CardContent class="pt-6">
         <Form
           :validation-schema="toTypedSchema(registerSchema)"
           :initial-values="{
@@ -44,20 +48,31 @@ const onSubmit: SubmissionHandler<RegisterInput> = async (values) => {
           @submit="onSubmit as any"
           class="space-y-4"
         >
-          <FormField name="username" label="Username" placeholder="Choose a username" />
-          <FormField name="email" label="Email" type="email" placeholder="Enter your email" />
+          <FormField
+            name="username"
+            label="Username"
+            placeholder="Choose a username"
+            class="bg-red-950 border-amber-700"
+          />
+          <FormField
+            name="email"
+            label="Email"
+            type="email"
+            placeholder="Enter your email"
+            class="bg-red-950 border-amber-700"
+          />
           <Field v-slot="{ field, errorMessage }" name="role">
             <div class="space-y-2">
-              <Label for="role">Role</Label>
+              <Label for="role" class="text-amber-400 font-serif">Role</Label>
               <select
                 id="role"
                 v-bind="field"
-                class="border-input h-9 w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] md:text-sm"
+                class="border-2 border-amber-700 h-9 w-full rounded-sm bg-red-950 px-3 py-1 text-base text-amber-100 outline-none transition-all focus:border-amber-400 focus:shadow-lg md:text-sm"
               >
-                <option value="player">Player</option>
-                <option value="dm">Dungeon Master</option>
+                <option value="player" class="bg-red-900">Player</option>
+                <option value="dm" class="bg-red-900">Dungeon Master</option>
               </select>
-              <p v-if="errorMessage" class="text-destructive text-sm">{{ errorMessage }}</p>
+              <p v-if="errorMessage" class="text-red-400 text-sm">{{ errorMessage }}</p>
             </div>
           </Field>
           <FormField
@@ -65,18 +80,24 @@ const onSubmit: SubmissionHandler<RegisterInput> = async (values) => {
             label="Password"
             type="password"
             placeholder="Choose a password"
+            class="bg-red-950 border-amber-700"
           />
           <FormField
             name="confirmPassword"
             label="Confirm Password"
             type="password"
             placeholder="Confirm your password"
+            class="bg-red-950 border-amber-700"
           />
-          <Button type="submit" class="w-full">Register</Button>
+          <Button type="submit" class="w-full btn-animated btn-primary py-3 text-base font-serif">
+            REGISTER
+          </Button>
         </Form>
-        <div class="mt-4 text-center text-sm">
+        <div class="mt-4 text-center text-sm text-amber-100">
           Already have an account?
-          <router-link to="/login" class="text-primary underline">Login</router-link>
+          <router-link to="/login" class="text-amber-400 hover:text-amber-300 underline font-serif"
+            >Login</router-link
+          >
         </div>
       </CardContent>
     </Card>

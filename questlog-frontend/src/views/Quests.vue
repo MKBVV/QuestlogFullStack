@@ -50,79 +50,104 @@ function creatorLabel(creator: any): string {
 </script>
 
 <template>
-  <div class="container mx-auto p-6">
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-3xl font-bold">Quests</h1>
-      <Button @click="router.push('/quests/new')">+ New Quest</Button>
-    </div>
-
-    <div class="mb-6 flex items-center gap-2">
-      <Button
-        :variant="filterStatus === 'all' ? 'default' : 'outline'"
-        @click="filterStatus = 'all'"
-        >All</Button
-      >
-      <Button
-        :variant="filterStatus === 'active' ? 'default' : 'outline'"
-        @click="filterStatus = 'active'"
-        >Active</Button
-      >
-      <Button
-        :variant="filterStatus === 'completed' ? 'default' : 'outline'"
-        @click="filterStatus = 'completed'"
-        >Completed</Button
-      >
-    </div>
-
-    <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <LoadingSpinner />
-    </div>
-
-    <div v-else>
-      <div v-if="quests.length === 0">
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>No quests yet</EmptyTitle>
-            <EmptyDescription>
-              There are no quests to display. Create one from the backend or as DM.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+  <div class="min-h-screen bg-gradient-to-b from-black via-red-950 to-black">
+    <div class="container mx-auto p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-4xl font-bold text-amber-400 font-serif tracking-widest">⚔ QUESTS</h1>
+        <Button @click="router.push('/quests/new')" class="btn-animated btn-primary"
+          >+ NEW QUEST</Button
+        >
       </div>
 
-      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="q in visibleQuests" :key="q.id" class="fade-in-up">
-          <CardHeader>
-            <CardTitle class="flex items-center justify-between">
-              <RouterLink :to="`/quests/${q.id}`" class="hover:underline">{{ q.title }}</RouterLink>
-              <span
-                class="text-xs px-2 py-1 rounded-full border"
-                :class="
-                  q.status === 'completed'
-                    ? 'text-green-500 border-green-500'
-                    : 'text-amber-500 border-amber-500'
-                "
-              >
-                {{ q.status }}
-              </span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent class="text-sm text-muted-foreground">
-            <p class="line-clamp-3" v-if="q.description">{{ q.description }}</p>
-            <p class="mt-2"><strong>Created by:</strong> {{ creatorLabel(q.createdBy) }}</p>
-            <p v-if="(q as any).campaign" class="mt-1">
-              Campaign:
-              <template v-if="(q as any).campaign && typeof (q as any).campaign !== 'string'">
-                <RouterLink class="hover:underline" :to="`/campaigns/${(q as any).campaign.id}`">
-                  {{ campaignLabel((q as any).campaign) }}
+      <div class="mb-6 flex items-center gap-2">
+        <Button
+          @click="filterStatus = 'all'"
+          :class="filterStatus === 'all' ? 'btn-primary' : 'btn-secondary'"
+          class="btn-animated"
+        >
+          ALL
+        </Button>
+        <Button
+          @click="filterStatus = 'active'"
+          :class="filterStatus === 'active' ? 'btn-primary' : 'btn-secondary'"
+          class="btn-animated"
+        >
+          ACTIVE
+        </Button>
+        <Button
+          @click="filterStatus = 'completed'"
+          :class="filterStatus === 'completed' ? 'btn-primary' : 'btn-secondary'"
+          class="btn-animated"
+        >
+          COMPLETED
+        </Button>
+      </div>
+
+      <div v-if="isLoading" class="flex items-center justify-center py-20">
+        <LoadingSpinner />
+      </div>
+
+      <div v-else>
+        <div v-if="quests.length === 0">
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle class="text-amber-400 font-serif">No Quests Yet</EmptyTitle>
+              <EmptyDescription class="text-amber-100">
+                There are no quests to display. Create one from the backend or as DM.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        </div>
+
+        <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Card
+            v-for="q in visibleQuests"
+            :key="q.id"
+            class="dnd-card fade-in-up hover:shadow-xl transition-all"
+          >
+            <CardHeader>
+              <CardTitle class="flex items-center justify-between">
+                <RouterLink
+                  :to="`/quests/${q.id}`"
+                  class="text-amber-400 hover:text-amber-300 transition-colors font-serif"
+                >
+                  {{ q.title }}
                 </RouterLink>
-              </template>
-              <template v-else>
-                {{ campaignLabel((q as any).campaign) }}
-              </template>
-            </p>
-          </CardContent>
-        </Card>
+                <span
+                  class="text-xs px-2 py-1 rounded-full border font-serif tracking-wide"
+                  :class="
+                    q.status === 'completed'
+                      ? 'text-green-400 border-green-400 bg-green-900/20'
+                      : 'text-amber-400 border-amber-400 bg-amber-900/20'
+                  "
+                >
+                  {{ q.status.toUpperCase() }}
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent class="text-sm text-amber-100">
+              <p class="line-clamp-3 text-amber-100" v-if="q.description">{{ q.description }}</p>
+              <p class="mt-2 text-amber-200">
+                <strong>Created by:</strong>
+                <span class="text-amber-400">{{ creatorLabel(q.createdBy) }}</span>
+              </p>
+              <p v-if="(q as any).campaign" class="mt-1 text-amber-200">
+                Campaign:
+                <template v-if="(q as any).campaign && typeof (q as any).campaign !== 'string'">
+                  <RouterLink
+                    class="text-amber-400 hover:text-amber-300 transition-colors"
+                    :to="`/campaigns/${(q as any).campaign.id}`"
+                  >
+                    {{ campaignLabel((q as any).campaign) }}
+                  </RouterLink>
+                </template>
+                <template v-else>
+                  <span class="text-amber-400">{{ campaignLabel((q as any).campaign) }}</span>
+                </template>
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   </div>

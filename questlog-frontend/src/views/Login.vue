@@ -24,31 +24,47 @@ async function onSubmit(values: any) {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center">
-    <Card class="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Login</CardTitle>
-        <CardDescription>Enter your credentials to access your account</CardDescription>
+  <div
+    class="flex min-h-screen items-center justify-center bg-gradient-to-b from-black via-red-950 to-black py-12"
+  >
+    <Card class="dnd-card w-full max-w-md border-2 border-amber-700">
+      <CardHeader class="border-b-2 border-amber-700 pb-4">
+        <CardTitle class="text-3xl text-amber-400 font-serif tracking-widest">⚔ LOGIN</CardTitle>
+        <CardDescription class="text-amber-100"
+          >Enter your credentials to access your adventure</CardDescription
+        >
       </CardHeader>
-      <CardContent>
+      <CardContent class="pt-6">
         <Form
           :validation-schema="toTypedSchema(loginSchema)"
           :initial-values="{ username: '', password: '' }"
           @submit="onSubmit"
           class="space-y-4"
         >
-          <FormField name="username" label="Username" placeholder="Enter your username" />
+          <FormField
+            name="username"
+            label="Username"
+            placeholder="Enter your username"
+            class="bg-red-950 border-amber-700"
+          />
           <FormField
             name="password"
             label="Password"
             type="password"
             placeholder="Enter your password"
+            class="bg-red-950 border-amber-700"
           />
-          <Button type="submit" class="w-full">Login</Button>
+          <Button type="submit" class="w-full btn-animated btn-primary py-3 text-base font-serif">
+            LOGIN
+          </Button>
         </Form>
-        <div class="mt-4 text-center text-sm">
+        <div class="mt-4 text-center text-sm text-amber-100">
           Don't have an account?
-          <router-link to="/register" class="text-primary underline">Register</router-link>
+          <router-link
+            to="/register"
+            class="text-amber-400 hover:text-amber-300 underline font-serif"
+            >Register</router-link
+          >
         </div>
       </CardContent>
     </Card>

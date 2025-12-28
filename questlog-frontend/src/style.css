@@ -1,4 +1,25 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600;700&display=swap");
+
+/* D&D Color Scheme Variables */
+:root {
+  --dnd-black: #0f0e0b;
+  --dnd-dark-red: #5c2e2a;
+  --dnd-deep-red: #8b3a3a;
+  --dnd-gold: #d4af37;
+  --dnd-light-gold: #e6c547;
+  --dnd-brown: #3d2817;
+  --dnd-light-brown: #6b4423;
+  --dnd-cream: #f5e6d3;
+  --dnd-stone: #4a4a48;
+}
+
+/* Base styling */
+body {
+  background-color: var(--dnd-black);
+  color: var(--dnd-cream);
+  font-family: "Crimson Text", serif;
+}
 
 /* Navbar link underline animation */
 @keyframes underline-expand {
@@ -15,6 +36,9 @@
 .nav-link {
   position: relative;
   transition: color 0.3s ease;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .nav-link::after {
@@ -24,7 +48,7 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  background: linear-gradient(90deg, var(--dnd-gold), var(--dnd-light-gold));
   transition: all 0.3s ease;
 }
 
@@ -35,19 +59,23 @@
 /* Search bar animation */
 @keyframes search-focus {
   from {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
   }
   to {
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
   }
 }
 
 .search-animated {
   transition: all 0.3s ease;
+  border-color: var(--dnd-dark-red);
+  background-color: rgba(15, 14, 11, 0.6);
+  color: var(--dnd-cream);
 }
 
 .search-animated:focus {
   animation: search-focus 0.6s ease-out;
+  border-color: var(--dnd-gold);
 }
 
 /* Button hover scale animation */
@@ -62,6 +90,27 @@
 
 .btn-animated {
   transition: all 0.2s ease;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-animated::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+  transition: left 0.4s ease;
+}
+
+.btn-animated:hover::before {
+  left: 100%;
 }
 
 .btn-animated:hover {
@@ -159,4 +208,132 @@
 
 .slide-in-left {
   animation: slide-in-left 0.4s ease-out;
+}
+
+/* D&D Form Styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  background-color: rgba(15, 14, 11, 0.6);
+  border: 2px solid var(--dnd-dark-red);
+  color: var(--dnd-cream);
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: "Crimson Text", serif;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--dnd-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  outline: none;
+}
+
+/* D&D Select Dropdown */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+select option {
+  background-color: var(--dnd-brown);
+  color: var(--dnd-cream);
+}
+
+/* D&D Label Styling */
+label {
+  font-family: "Cinzel", serif;
+  color: var(--dnd-light-gold);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+/* D&D Heading Styles */
+h1 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--dnd-gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  color: var(--dnd-light-gold);
+  letter-spacing: 0.5px;
+}
+
+h3 {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  color: var(--dnd-gold);
+}
+
+/* D&D Card Styling */
+.dnd-card {
+  background: linear-gradient(135deg, rgba(92, 46, 42, 0.4) 0%, rgba(59, 40, 24, 0.4) 100%);
+  border: 2px solid var(--dnd-dark-red);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dnd-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dnd-gold), transparent);
+}
+
+/* D&D Button Variants */
+.btn-primary {
+  background: linear-gradient(135deg, var(--dnd-deep-red) 0%, var(--dnd-dark-red) 100%);
+  color: var(--dnd-gold);
+  border: 2px solid var(--dnd-gold);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--dnd-gold) 0%, var(--dnd-light-gold) 100%);
+  color: var(--dnd-dark-red);
+  text-shadow: 0 0 10px rgba(139, 58, 58, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--dnd-gold);
+  border: 2px solid var(--dnd-dark-red);
+}
+
+.btn-secondary:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--dnd-gold);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--dnd-dark-red) 0%, #5c1a1a 100%);
+  color: var(--dnd-gold);
+  border: 2px solid var(--dnd-dark-red);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, var(--dnd-gold) 0%, var(--dnd-light-gold) 100%);
+  color: var(--dnd-dark-red);
 }

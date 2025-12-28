@@ -88,143 +88,159 @@ const clearResult = () => {
 </script>
 
 <template>
-  <div class="container mx-auto p-6">
-    <h1 class="text-3xl font-bold mb-6">Dice Roller</h1>
+  <div class="min-h-screen bg-gradient-to-b from-black via-red-950 to-black">
+    <div class="container mx-auto p-6">
+      <h1 class="text-4xl font-bold text-amber-400 font-serif tracking-widest mb-6">
+        ⚔ DICE ROLLER
+      </h1>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Dice Roller Card -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Roll Dice</CardTitle>
-        </CardHeader>
-        <CardContent class="space-y-6">
-          <!-- Die Type Selection -->
-          <div class="space-y-3">
-            <Label class="text-base font-semibold">Select Die Type</Label>
-            <div class="grid grid-cols-4 gap-2">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Dice Roller Card -->
+        <Card class="dnd-card">
+          <CardHeader class="border-b-2 border-amber-700">
+            <CardTitle class="text-amber-400 font-serif">Roll Dice</CardTitle>
+          </CardHeader>
+          <CardContent class="space-y-6 pt-6">
+            <!-- Die Type Selection -->
+            <div class="space-y-3">
+              <Label class="text-base font-semibold text-amber-400 font-serif"
+                >SELECT DIE TYPE</Label
+              >
+              <div class="grid grid-cols-4 gap-2">
+                <button
+                  v-for="die in diceTypes"
+                  :key="die"
+                  @click="selectedDie = die"
+                  :class="[
+                    'py-3 px-2 rounded-sm font-bold transition-all text-sm font-serif',
+                    selectedDie === die
+                      ? 'bg-gradient-to-r from-amber-700 to-amber-600 text-black border-2 border-amber-400'
+                      : 'border-2 border-amber-700 bg-red-950 text-amber-400 hover:bg-amber-700/20',
+                  ]"
+                >
+                  d{{ die }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Dice Amount -->
+            <div class="space-y-3">
+              <Label for="diceAmount" class="text-base font-semibold text-amber-400 font-serif">
+                NUMBER OF DICE
+              </Label>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  @click="diceAmount = Math.max(1, diceAmount - 1)"
+                  class="px-4 py-2 border-2 border-amber-700 bg-red-950 text-amber-400 rounded-sm hover:bg-amber-700/20 font-bold"
+                >
+                  −
+                </button>
+                <input
+                  id="diceAmount"
+                  v-model.number="diceAmount"
+                  type="number"
+                  min="1"
+                  max="100"
+                  class="flex-1 px-3 py-2 border-2 border-amber-700 bg-red-950 rounded-sm text-center text-lg font-semibold text-amber-400"
+                />
+                <button
+                  type="button"
+                  @click="diceAmount = Math.min(100, diceAmount + 1)"
+                  class="px-4 py-2 border-2 border-amber-700 bg-red-950 text-amber-400 rounded-sm hover:bg-amber-700/20 font-bold"
+                >
+                  +
+                </button>
+              </div>
+              <p v-if="maxDiceMessage" class="text-sm text-red-400">
+                {{ maxDiceMessage }}
+              </p>
+            </div>
+
+            <!-- Roll Button -->
+            <Button
+              @click="rollDice"
+              :disabled="rolling || !isValidAmount"
+              class="w-full py-6 text-lg font-bold btn-animated btn-primary font-serif"
+            >
+              {{ rolling ? "ROLLING..." : `ROLL ${diceAmount}d${selectedDie}` }}
+            </Button>
+          </CardContent>
+        </Card>
+
+        <!-- Quick Roll Card -->
+        <Card class="dnd-card">
+          <CardHeader class="border-b-2 border-amber-700">
+            <CardTitle class="text-amber-400 font-serif">Quick Roll</CardTitle>
+          </CardHeader>
+          <CardContent class="space-y-3 pt-6">
+            <p class="text-sm text-amber-100 mb-4">Quickly roll a single die of any type</p>
+            <div class="grid grid-cols-2 gap-2">
               <button
                 v-for="die in diceTypes"
-                :key="die"
-                @click="selectedDie = die"
-                :class="[
-                  'py-3 px-2 rounded-md font-bold transition-colors text-sm',
-                  selectedDie === die
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-input bg-background hover:bg-muted',
-                ]"
+                :key="`quick-${die}`"
+                @click="quickRoll(die)"
+                :disabled="rolling"
+                class="py-3 px-3 border-2 border-amber-700 bg-red-950 text-amber-400 rounded-sm hover:bg-amber-700/20 disabled:opacity-50 font-semibold text-sm transition-colors font-serif"
               >
                 d{{ die }}
               </button>
             </div>
-          </div>
+          </CardContent>
+        </Card>
+      </div>
 
-          <!-- Dice Amount -->
-          <div class="space-y-3">
-            <Label for="diceAmount" class="text-base font-semibold"> Number of Dice </Label>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                @click="diceAmount = Math.max(1, diceAmount - 1)"
-                class="px-4 py-2 border border-input bg-background rounded-md hover:bg-muted"
-              >
-                −
-              </button>
-              <input
-                id="diceAmount"
-                v-model.number="diceAmount"
-                type="number"
-                min="1"
-                max="100"
-                class="flex-1 px-3 py-2 border border-input bg-background rounded-md text-center text-lg font-semibold"
-              />
-              <button
-                type="button"
-                @click="diceAmount = Math.min(100, diceAmount + 1)"
-                class="px-4 py-2 border border-input bg-background rounded-md hover:bg-muted"
-              >
-                +
-              </button>
-            </div>
-            <p v-if="maxDiceMessage" class="text-sm text-destructive">
-              {{ maxDiceMessage }}
-            </p>
-          </div>
-
-          <!-- Roll Button -->
-          <Button
-            @click="rollDice"
-            :disabled="rolling || !isValidAmount"
-            class="w-full py-6 text-lg font-bold"
-          >
-            {{ rolling ? "Rolling..." : `Roll ${diceAmount}d${selectedDie}` }}
-          </Button>
-        </CardContent>
-      </Card>
-
-      <!-- Quick Roll Card -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Quick Roll</CardTitle>
-        </CardHeader>
-        <CardContent class="space-y-3">
-          <p class="text-sm text-muted-foreground mb-4">Quickly roll a single die of any type</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              v-for="die in diceTypes"
-              :key="`quick-${die}`"
-              @click="quickRoll(die)"
-              :disabled="rolling"
-              class="py-3 px-3 border border-input bg-background rounded-md hover:bg-muted disabled:opacity-50 font-semibold text-sm transition-colors"
+      <!-- Result Card -->
+      <Card v-if="lastResult" class="dnd-card mt-6">
+        <CardHeader class="border-b-2 border-amber-700">
+          <div class="flex items-center justify-between">
+            <CardTitle class="text-amber-400 font-serif">LAST ROLL RESULT</CardTitle>
+            <Button
+              variant="ghost"
+              size="sm"
+              @click="clearResult"
+              class="text-amber-400 hover:text-amber-300"
+              >×</Button
             >
-              d{{ die }}
-            </button>
+          </div>
+        </CardHeader>
+        <CardContent class="space-y-6 pt-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-amber-200 font-serif">DIE TYPE</p>
+              <p class="text-2xl font-bold text-amber-400 font-serif">{{ lastResult.dieType }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-amber-200 font-serif">QUANTITY</p>
+              <p class="text-2xl font-bold text-amber-400 font-serif">
+                {{ lastResult.diceAmount }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Individual Rolls -->
+          <div>
+            <p class="text-sm font-semibold text-amber-200 mb-2 font-serif">INDIVIDUAL ROLLS</p>
+            <div class="flex flex-wrap gap-2">
+              <div
+                v-for="(roll, index) in lastResult.rolls"
+                :key="index"
+                class="px-3 py-2 bg-gradient-to-r from-amber-700 to-amber-600 rounded-sm font-semibold text-black border border-amber-500"
+              >
+                {{ roll }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="border-t-2 border-amber-700 pt-4">
+            <p class="text-sm text-amber-200 font-serif">TOTAL</p>
+            <p class="text-4xl font-bold text-amber-300 font-serif">
+              {{ lastResult.total }}
+            </p>
           </div>
         </CardContent>
       </Card>
     </div>
-
-    <!-- Result Card -->
-    <Card v-if="lastResult" class="mt-6">
-      <CardHeader>
-        <div class="flex items-center justify-between">
-          <CardTitle>Last Roll Result</CardTitle>
-          <Button variant="ghost" size="sm" @click="clearResult">×</Button>
-        </div>
-      </CardHeader>
-      <CardContent class="space-y-6">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <p class="text-sm text-muted-foreground">Die Type</p>
-            <p class="text-2xl font-bold">{{ lastResult.dieType }}</p>
-          </div>
-          <div>
-            <p class="text-sm text-muted-foreground">Quantity</p>
-            <p class="text-2xl font-bold">{{ lastResult.diceAmount }}</p>
-          </div>
-        </div>
-
-        <!-- Individual Rolls -->
-        <div>
-          <p class="text-sm font-semibold text-muted-foreground mb-2">Individual Rolls</p>
-          <div class="flex flex-wrap gap-2">
-            <div
-              v-for="(roll, index) in lastResult.rolls"
-              :key="index"
-              class="px-3 py-2 bg-blue-100 dark:bg-blue-900 rounded-md font-semibold text-blue-900 dark:text-blue-100"
-            >
-              {{ roll }}
-            </div>
-          </div>
-        </div>
-
-        <!-- Total -->
-        <div class="border-t border-input pt-4">
-          <p class="text-sm text-muted-foreground">Total</p>
-          <p class="text-4xl font-bold text-green-600 dark:text-green-400">
-            {{ lastResult.total }}
-          </p>
-        </div>
-      </CardContent>
-    </Card>
   </div>
 </template>
