@@ -98,7 +98,8 @@ const performSearch = async () => {
   activeTab.value = "search";
 
   try {
-    const response = await axios.get<SearchResults>("/api/dnd/search", {
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+    const response = await axios.get<SearchResults>(`${API_BASE}/api/dnd/search`, {
       params: { name: searchQuery.value },
     });
     searchResults.value = response.data;
@@ -118,7 +119,8 @@ const performSearch = async () => {
 const viewDetails = async (type: string, index: string) => {
   loading.value = true;
   try {
-    const response = await axios.get(`/api/dnd/${type}/${index}`);
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+    const response = await axios.get(`${API_BASE}/api/dnd/${type}/${index}`);
     selectedItem.value = response.data;
     showDetails.value = true;
   } catch (error) {

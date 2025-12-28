@@ -63,7 +63,8 @@ const quickRoll = async (die: number) => {
 
   try {
     rolling.value = true;
-    const response = await axios.get(`/api/roll/d${die}`, {
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+    const response = await axios.get(`${API_BASE}/api/roll/d${die}`, {
       params: {
         diceAmount: 1,
       },
