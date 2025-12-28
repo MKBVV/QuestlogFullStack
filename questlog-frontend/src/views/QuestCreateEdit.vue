@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//quest create/edit view allows users to create new quests or edit existing ones
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useForm, Field } from "vee-validate";
@@ -21,7 +22,9 @@ const router = useRouter();
 const isLoading = ref(false);
 const isSaving = ref(false);
 const campaigns = ref<Campaign[]>([]);
+//extract quest id from route params if editing
 const questId = computed(() => route.params.id as string | undefined);
+//check if this is edit mode vs create mode
 const isEditMode = computed(() => !!questId.value);
 
 const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<QuestInput>({
@@ -34,13 +37,14 @@ const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<QuestInput
   },
 });
 
+//load campaign list and quest data if editing on component mount
 onMounted(async () => {
   try {
     isLoading.value = true;
-    // Load campaigns
+    // Load all available campaigns
     campaigns.value = await campaignsService.getAllCampaigns();
 
-    // If editing, load quest data
+    // If editing, load quest data and populate form
     if (isEditMode.value && questId.value) {
       const quest = await questsService.getQuest(questId.value);
       setFieldValue("title", quest.title);
@@ -59,10 +63,12 @@ onMounted(async () => {
   }
 });
 
+//handle form submission for creating or updating quest
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;
     if (isEditMode.value && questId.value) {
+      //update existing quest
       await questsService.updateQuest(
         questId.value,
         formValues.title,
@@ -71,6 +77,7 @@ const onSubmit = handleSubmit(async (formValues) => {
       );
       toast.success("Quest updated successfully");
     } else {
+      //create new quest
       await questsService.createQuest(formValues.title, formValues.description);
       toast.success("Quest created successfully");
     }

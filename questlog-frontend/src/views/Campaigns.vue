@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//campaigns list view displays all campaigns created by and assigned to the user
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import campaignsService from "@/services/campaigns";
@@ -16,10 +17,12 @@ const router = useRouter();
 const isLoading = ref(true);
 const campaigns = ref<Campaign[]>([]);
 
+//fetch all campaigns on component mount
 onMounted(async () => {
   try {
     campaigns.value = await campaignsService.getAllCampaigns();
   } catch (error) {
+    //display error message if campaign fetch fails
     if (axios.isAxiosError(error)) {
       toast.error(error.response?.data?.message || "Failed to load campaigns");
     } else {
@@ -30,12 +33,14 @@ onMounted(async () => {
   }
 });
 
+//extract user label from user object which can be string or object with properties
 function userLabel(user: any): string {
   if (!user) return "Unknown";
   if (typeof user === "string") return user;
   return user.username || user.email || "Unknown";
 }
 
+//count the number of quests in a campaign
 function questCount(campaign: Campaign): number {
   return ((campaign as any).quests || []).length;
 }

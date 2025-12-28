@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//register view component allows users to create new accounts with validation
 import { Form, Field, type SubmissionHandler } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { useRouter } from "vue-router";
@@ -13,12 +14,16 @@ import { Label } from "@/components/label";
 const router = useRouter();
 const toast = useToast();
 
+//handle form submission and create new user account
 const onSubmit: SubmissionHandler<RegisterInput> = async (values) => {
   try {
+    //attempt to register user with validated inputs
     await register(values.username, values.email, values.password, values.role);
     toast.success("Registered successfully! You can now login.");
+    //redirect to login after successful registration
     router.push("/login");
   } catch (error: any) {
+    //display error message from backend or generic error
     toast.error(error.response?.data?.message || "Failed to register");
   }
 };

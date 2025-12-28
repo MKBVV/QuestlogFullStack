@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//character detail view shows full character information and management options
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import charactersService from "@/services/characters";
@@ -18,12 +19,14 @@ const isLoading = ref(true);
 const isDeleting = ref(false);
 const character = ref<Character | null>(null);
 
+//extract campaign label from campaign object which can be string or object with properties
 function campaignLabel(campaign: any): string {
   if (!campaign) return "Unknown";
   if (typeof campaign === "string") return campaign;
   return campaign.title || campaign.id || "Unknown";
 }
 
+//delete character after user confirmation
 async function deleteCharacter() {
   if (!confirm("Are you sure you want to delete this character? This cannot be undone.")) return;
   try {
@@ -42,10 +45,12 @@ async function deleteCharacter() {
   }
 }
 
+//load character details on component mount
 onMounted(async () => {
   try {
     character.value = await charactersService.getCharacter(id.value);
   } catch (error) {
+    //display error message; check for 401 auth errors specifically
     if (axios.isAxiosError(error)) {
       const msg =
         error.response?.status === 401

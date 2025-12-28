@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//campaign detail view shows full campaign info including quests players and management options
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { RouterLink } from "vue-router";
@@ -26,12 +27,14 @@ const showAddQuestModal = ref(false);
 const selectedQuestId = ref("");
 const isAddingQuest = ref(false);
 
+//extract user label from user object which can be string or object with properties
 function userLabel(u: any): string {
   if (!u) return "Unknown";
   if (typeof u === "string") return u;
   return u.username || (u as User).email || "Unknown";
 }
 
+//get quest title from quest data or cached quest titles map
 function getQuestTitle(q: any): string {
   const questId = typeof q === "string" ? q : q.quest?.id || q.quest || q.id;
   // If it's already an object with title, use that
@@ -41,6 +44,7 @@ function getQuestTitle(q: any): string {
   return questTitles.value.get(questId) || questId;
 }
 
+//check if current logged in user is the dungeon master of this campaign
 const isCurrentUserDM = computed(() => {
   if (!campaign.value || !user.value) return false;
   // Compare current user id with campaign DM id
@@ -51,11 +55,12 @@ const isCurrentUserDM = computed(() => {
   return user.value.id === dmId;
 });
 
+//load campaign details and available quests on component mount
 onMounted(async () => {
   try {
     campaign.value = await campaignsService.getCampaign(id.value);
 
-    // Load all available quests
+    // Load all available quests to show in add quest modal
     availableQuests.value = await questsService.getAllQuests();
   } catch (error) {
     if (axios.isAxiosError(error)) {
@@ -68,6 +73,7 @@ onMounted(async () => {
   }
 });
 
+//delete campaign after user confirmation
 async function deleteCampaign() {
   if (!confirm("Are you sure you want to delete this campaign? This cannot be undone.")) return;
   try {
@@ -86,6 +92,7 @@ async function deleteCampaign() {
   }
 }
 
+//add selected quest to campaign
 async function addQuestToCampaign() {
   if (!selectedQuestId.value) {
     toast.error("Please select a quest");

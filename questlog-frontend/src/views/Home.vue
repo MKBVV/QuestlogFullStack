@@ -1,10 +1,12 @@
 <script setup lang="ts">
+//home view component displays main landing page with feature carousel for the app
 import { ref, computed } from "vue";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/card";
 import { Button } from "@/components/button";
 import { RouterLink } from "vue-router";
 import { BookOpen, Users, Sword, Scroll, Zap } from "lucide-vue-next";
 
+//features list defines all available app features for carousel display
 const features = [
   {
     title: "Campaigns",
@@ -50,24 +52,30 @@ const features = [
   },
 ];
 
+//tracks current position in carousel for displaying 3 items per view
 const currentFeatureIndex = ref(0);
 const itemsPerView = ref(3);
 
+//compute visible features based on current index and items to display
 const visibleFeatures = computed(() => {
   const start = currentFeatureIndex.value;
   const end = start + itemsPerView.value;
   return features.slice(start, end);
 });
 
+//check if user can navigate to previous carousel view
 const canPrevious = computed(() => currentFeatureIndex.value > 0);
+//check if user can navigate to next carousel view
 const canNext = computed(() => currentFeatureIndex.value < features.length - itemsPerView.value);
 
+//navigate carousel to previous set of features
 const previousSlide = () => {
   if (canPrevious.value) {
     currentFeatureIndex.value--;
   }
 };
 
+//navigate carousel to next set of features
 const nextSlide = () => {
   if (canNext.value) {
     currentFeatureIndex.value++;

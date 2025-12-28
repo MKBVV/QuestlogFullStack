@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//quests list view displays all quests created by the user with filtering options
 import { ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import questsService from "@/services/quests";
@@ -16,16 +17,19 @@ const router = useRouter();
 const isLoading = ref(true);
 const quests = ref<Quest[]>([]);
 const filterStatus = ref<"all" | "active" | "completed">("all");
+//compute visible quests based on status filter
 const visibleQuests = computed(() =>
   quests.value.filter((q) =>
     filterStatus.value === "all" ? true : q.status === filterStatus.value
   )
 );
 
+//fetch all quests on component mount
 onMounted(async () => {
   try {
     quests.value = await questsService.getAllQuests();
   } catch (error) {
+    //display error message if quest fetch fails
     if (axios.isAxiosError(error)) {
       toast.error(error.response?.data?.message || "Failed to load quests");
     } else {
@@ -36,12 +40,14 @@ onMounted(async () => {
   }
 });
 
+//extract campaign label from campaign object which can be string or object with properties
 function campaignLabel(campaign: any): string {
   if (!campaign) return "Unknown";
   if (typeof campaign === "string") return campaign;
   return campaign.title || "Unknown";
 }
 
+//extract creator label from creator object which can be string or object with properties
 function creatorLabel(creator: any): string {
   if (!creator) return "Unknown";
   if (typeof creator === "string") return creator;

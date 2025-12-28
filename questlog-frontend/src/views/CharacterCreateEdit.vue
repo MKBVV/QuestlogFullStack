@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//character create/edit view allows users to create new characters or edit existing ones with dnd stats
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useForm, Field } from "vee-validate";
@@ -23,7 +24,9 @@ const router = useRouter();
 const isLoading = ref(false);
 const isSaving = ref(false);
 const campaigns = ref<Campaign[]>([]);
+//extract character id from route params if editing
 const characterId = computed(() => route.params.id as string | undefined);
+//check if this is edit mode vs create mode
 const isEditMode = computed(() => !!characterId.value);
 
 const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<CharacterInput>({
@@ -38,13 +41,14 @@ const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<CharacterI
   },
 });
 
+//load campaign list and character data if editing on component mount
 onMounted(async () => {
   try {
     isLoading.value = true;
-    // Load campaigns
+    // Load all available campaigns to assign character to
     campaigns.value = await campaignsService.getAllCampaigns();
 
-    // If editing, load character data
+    // If editing, load character data and populate form
     if (isEditMode.value && characterId.value) {
       const character = await charactersService.getCharacter(characterId.value);
       // Use setFieldValue to properly update form values
@@ -69,6 +73,7 @@ onMounted(async () => {
   }
 });
 
+//handle form submission for creating or updating character
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;

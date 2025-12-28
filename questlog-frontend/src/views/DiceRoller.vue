@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//dice roller view provides dice rolling functionality for d&d gaming
 import { ref, computed } from "vue";
 import axios from "axios";
 import { useToast } from "vue-toastification";
@@ -9,10 +10,12 @@ import { Input } from "@/components/input";
 
 const toast = useToast();
 
+//available dice types in standard dnd format
 const diceTypes = [4, 6, 8, 10, 12, 20, 100];
 const selectedDie = ref<number>(20);
 const diceAmount = ref<number>(1);
 const rolling = ref(false);
+//stores the result of the last dice roll
 const lastResult = ref<{
   dieType: string;
   diceAmount: number;
@@ -20,6 +23,7 @@ const lastResult = ref<{
   total: number;
 } | null>(null);
 
+//validate dice amount is within acceptable range
 const maxDiceMessage = computed(() => {
   if (diceAmount.value < 1) return "Must be at least 1 die";
   if (diceAmount.value > 100) return "Maximum 100 dice";
@@ -30,6 +34,7 @@ const isValidAmount = computed(() => {
   return diceAmount.value >= 1 && diceAmount.value <= 100;
 });
 
+//roll specified number of selected dice type via backend
 const rollDice = async () => {
   if (!isValidAmount.value) {
     toast.error("Dice amount must be between 1 and 100");
@@ -57,6 +62,7 @@ const rollDice = async () => {
   }
 };
 
+//quick roll helper for common single die rolls from shortcut buttons
 const quickRoll = async (die: number) => {
   selectedDie.value = die;
   diceAmount.value = 1;
@@ -82,6 +88,7 @@ const quickRoll = async (die: number) => {
   }
 };
 
+//clear the displayed result to allow fresh rolls
 const clearResult = () => {
   lastResult.value = null;
 };

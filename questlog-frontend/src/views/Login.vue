@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//login view component handles user authentication with username and password
 import { Form } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { useRouter } from "vue-router";
@@ -12,12 +13,16 @@ import { FormField } from "@/components/formfield";
 const router = useRouter();
 const toast = useToast();
 
+//handle form submission and authenticate user
 async function onSubmit(values: any) {
   try {
+    //attempt to login user via auth store
     await login(values.username, values.password);
     toast.success("Logged in successfully!");
+    //redirect to home on successful login
     router.push("/");
   } catch (error: any) {
+    //display error message from backend or generic error
     toast.error(error.response?.data?.message || "Failed to login");
   }
 }

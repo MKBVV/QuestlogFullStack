@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//user profile view displays current user information and logout functionality
 import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import { user, logout } from "@/stores/auth";
@@ -9,6 +10,7 @@ import { User as UserIcon } from "lucide-vue-next";
 const router = useRouter();
 const toast = useToast();
 
+//logout user and clear session
 async function handleLogout() {
   try {
     await logout();

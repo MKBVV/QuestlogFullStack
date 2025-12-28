@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//campaign create/edit view allows users to create new campaigns or edit existing ones
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useForm } from "vee-validate";
@@ -18,7 +19,9 @@ const route = useRoute();
 const router = useRouter();
 const isLoading = ref(false);
 const isSaving = ref(false);
+//extract campaign id from route params if editing
 const campaignId = computed(() => route.params.id as string | undefined);
+//check if this is edit mode vs create mode
 const isEditMode = computed(() => !!campaignId.value);
 
 const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<CampaignInput>({
@@ -30,10 +33,11 @@ const { handleSubmit, values, isSubmitting, setFieldValue } = useForm<CampaignIn
   },
 });
 
+//load campaign data if editing on component mount
 onMounted(async () => {
   try {
     isLoading.value = true;
-    // If editing, load campaign data
+    // If editing, load campaign data and populate form
     if (isEditMode.value && campaignId.value) {
       const campaign = await campaignsService.getCampaign(campaignId.value);
       setFieldValue("title", campaign.title);
@@ -54,10 +58,12 @@ onMounted(async () => {
   }
 });
 
+//handle form submission for creating or updating campaign
 const onSubmit = handleSubmit(async (formValues) => {
   try {
     isSaving.value = true;
     if (isEditMode.value && campaignId.value) {
+      //update existing campaign with form values
       await campaignsService.updateCampaign(
         campaignId.value,
         formValues.title,

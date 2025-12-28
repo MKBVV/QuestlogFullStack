@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//characters list view displays all characters owned or associated with the user
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import charactersService from "@/services/characters";
@@ -16,10 +17,12 @@ const router = useRouter();
 const isLoading = ref(true);
 const characters = ref<Character[]>([]);
 
+//fetch all characters on component mount
 onMounted(async () => {
   try {
     characters.value = await charactersService.getAllCharacters();
   } catch (error) {
+    //display error message; check for 401 auth errors specifically
     if (axios.isAxiosError(error)) {
       const msg =
         error.response?.status === 401
@@ -34,6 +37,7 @@ onMounted(async () => {
   }
 });
 
+//extract campaign label from campaign object which can be string or object with properties
 function campaignLabel(campaign: any): string {
   if (!campaign) return "Unknown";
   if (typeof campaign === "string") return campaign;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//quest detail view shows complete quest information and management options for creator
 import { onMounted, ref, computed } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import questsService from "@/services/quests";
@@ -20,6 +21,7 @@ const isLoading = ref(true);
 const isDeleting = ref(false);
 const quest = ref<Quest | null>(null);
 
+//check if current logged in user is the creator of this quest
 const isCurrentUserCreator = computed(() => {
   if (!quest.value || !user.value) return false;
   const creatorId =
@@ -27,6 +29,7 @@ const isCurrentUserCreator = computed(() => {
   return user.value.id === creatorId;
 });
 
+//load quest details on component mount
 onMounted(async () => {
   try {
     quest.value = await questsService.getQuest(id.value);
@@ -41,18 +44,21 @@ onMounted(async () => {
   }
 });
 
+//extract campaign label from campaign object which can be string or object with properties
 function campaignLabel(campaign: any): string {
   if (!campaign) return "Unknown";
   if (typeof campaign === "string") return campaign;
   return campaign.title || "Unknown";
 }
 
+//extract creator label from creator object which can be string or object with properties
 function creatorLabel(creator: any): string {
   if (!creator) return "Unknown";
   if (typeof creator === "string") return creator;
   return creator.username || creator.email || "Unknown";
 }
 
+//delete quest after user confirmation
 async function deleteQuest() {
   if (!confirm("Are you sure you want to delete this quest? This cannot be undone.")) return;
   try {
@@ -103,8 +109,15 @@ async function deleteQuest() {
               </span>
             </div>
             <div class="flex gap-2">
-              <Button v-if="isCurrentUserCreator" @click="router.push(`/quests/${id}/edit`)">Edit</Button>
-              <Button v-if="isCurrentUserCreator" variant="destructive" :disabled="isDeleting" @click="deleteQuest">
+              <Button v-if="isCurrentUserCreator" @click="router.push(`/quests/${id}/edit`)"
+                >Edit</Button
+              >
+              <Button
+                v-if="isCurrentUserCreator"
+                variant="destructive"
+                :disabled="isDeleting"
+                @click="deleteQuest"
+              >
                 {{ isDeleting ? "Deleting..." : "Delete" }}
               </Button>
             </div>

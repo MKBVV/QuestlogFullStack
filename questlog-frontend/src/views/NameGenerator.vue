@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//name generator view allows users to generate fantasy names for d&d characters based on race and gender
 import { ref, computed, onMounted } from "vue";
 import axios from "axios";
 import { useToast } from "vue-toastification";
@@ -9,12 +10,14 @@ import { Input } from "@/components/input";
 
 const toast = useToast();
 
+//list of available character races for name generation
 const races = ref<string[]>([]);
 const selectedRace = ref<string>("");
 const selectedGender = ref<string>("neutral");
 const nameCount = ref<number>(1);
 const generationMode = ref<"single" | "multiple">("single");
 const loading = ref(false);
+//stores generated fantasy names with first last and full name
 const generatedNames = ref<
   Array<{
     firstName: string;
@@ -23,12 +26,15 @@ const generatedNames = ref<
   }>
 >([]);
 
+//available gender options for name generation
 const genders = ["male", "female", "neutral"];
 
+//validate name count is within acceptable range
 const isValidCount = computed(() => {
   return nameCount.value >= 1 && nameCount.value <= 20;
 });
 
+//fetch available races from backend on component mount
 onMounted(async () => {
   try {
     const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
@@ -46,6 +52,7 @@ onMounted(async () => {
   }
 });
 
+//generate fantasy names based on selected race and gender options
 const generateNames = async () => {
   if (!selectedRace.value) {
     toast.error("Please select a race");

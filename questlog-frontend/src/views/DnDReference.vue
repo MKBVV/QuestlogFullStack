@@ -1,4 +1,5 @@
 <script setup lang="ts">
+//dnd reference view provides browsable and searchable d&d 5e game data including spells monsters classes rules and equipment
 import { ref, onMounted, watch } from "vue";
 import axios from "axios";
 import { useToast } from "vue-toastification";
@@ -22,7 +23,7 @@ const activeTab = ref<TabType>("spells");
 const searchQuery = ref("");
 const loading = ref(false);
 
-// Data storage (typed)
+// Data storage for each tab type (typed)
 const spells = ref<SpellSummary[]>([]);
 const monsters = ref<MonsterSummary[]>([]);
 const classes = ref<ClassSummary[]>([]);
@@ -30,16 +31,17 @@ const rules = ref<RuleSectionSummary[]>([]);
 const equipment = ref<EquipmentSummary[]>([]);
 const searchResults = ref<SearchResults | null>(null);
 
-// Selected item details
+// Selected item details modal
 const selectedItem = ref<any>(null);
 const showDetails = ref(false);
 
-// Pagination
+// Pagination controls
 const currentPage = ref(1);
 const itemsPerPage = 30;
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
 
+//define all available tabs with their api endpoints
 const tabs = [
   { id: "spells", label: "Spells", endpoint: `${API_BASE}/api/dnd/spells` },
   { id: "monsters", label: "Monsters", endpoint: `${API_BASE}/api/dnd/monsters` },
@@ -57,8 +59,10 @@ const loadTabData = async (tab: TabType) => {
     const tabConfig = tabs.find((t) => t.id === tab);
     if (!tabConfig) return;
 
+    //fetch data from dnd api endpoint
     const response = await axios.get(tabConfig.endpoint);
 
+    //populate appropriate ref based on tab type
     switch (tab) {
       case "spells":
         spells.value = response.data.spells || [];
