@@ -58,28 +58,47 @@ function campaignLabel(campaign: any): string {
         <Empty>
           <EmptyHeader>
             <EmptyTitle class="text-amber-400 font-serif">No Characters Yet</EmptyTitle>
-            <EmptyDescription class="text-amber-100"> You have no characters to display. </EmptyDescription>
+            <EmptyDescription class="text-amber-100">
+              You have no characters to display.
+            </EmptyDescription>
           </EmptyHeader>
         </Empty>
       </div>
 
       <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="ch in characters" :key="ch.id" class="dnd-card fade-in-up hover:shadow-xl transition-all">
+        <Card
+          v-for="ch in characters"
+          :key="ch.id"
+          class="dnd-card fade-in-up hover:shadow-xl transition-all"
+        >
           <CardHeader>
             <CardTitle class="text-amber-400 font-serif">
-              <RouterLink :to="`/characters/${ch.id}`" class="hover:text-amber-300 transition-colors">
+              <RouterLink
+                :to="`/characters/${ch.id}`"
+                class="hover:text-amber-300 transition-colors"
+              >
                 {{ ch.name }}
               </RouterLink>
             </CardTitle>
           </CardHeader>
           <CardContent class="text-sm text-amber-100 space-y-1">
-            <p class="text-amber-200">{{ ch.race }} <span class="text-amber-400">{{ ch.class }}</span> — Lv <span class="text-amber-400">{{ ch.level }}</span></p>
-            <p class="text-amber-200">Campaign: <span class="text-amber-400">{{ campaignLabel((ch as any).campaign) }}</span></p>
+            <p class="text-amber-200">
+              {{ ch.race }} <span class="text-amber-400">{{ ch.class }}</span> — Lv
+              <span class="text-amber-400">{{ ch.level }}</span>
+            </p>
+            <p class="text-amber-200">
+              Campaign:
+              <span class="text-amber-400">{{ campaignLabel((ch as any).campaign) }}</span>
+            </p>
             <p v-if="(ch as any).campaign?.dm" class="text-amber-200">
-              DM: <span class="text-amber-400">{{ (ch as any).campaign.dm.username || (ch as any).campaign.dm.email }}</span>
+              DM:
+              <span class="text-amber-400">{{
+                (ch as any).campaign.dm.username || (ch as any).campaign.dm.email
+              }}</span>
             </p>
           </CardContent>
         </Card>
       </div>
+    </div>
   </div>
 </template>
