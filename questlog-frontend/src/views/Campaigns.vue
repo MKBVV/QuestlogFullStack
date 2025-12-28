@@ -49,8 +49,8 @@ function questCount(campaign: Campaign): number {
       <Button @click="router.push('/campaigns/new')">+ New Campaign</Button>
     </div>
 
-    <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <D20Spinner />
+    <div v-if="isLoading" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <SkeletonCard />
     </div>
 
     <div v-else-if="campaigns.length === 0">
