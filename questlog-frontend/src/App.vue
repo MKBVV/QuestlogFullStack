@@ -2,6 +2,7 @@
 import { RouterView } from "vue-router";
 import { isLoggedIn, user, logout } from "@/stores/auth";
 import { useRouter } from "vue-router";
+import Footer from "@/components/footer/Footer.vue";
 
 const router = useRouter();
 
@@ -102,5 +103,8 @@ const handleLogout = async () => {
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <RouterView />
     </main>
+
+    <!-- Footer -->
+    <Footer />
   </div>
 </template>
